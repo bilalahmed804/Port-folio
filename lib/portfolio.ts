@@ -1,12 +1,75 @@
+import type { ToolId } from "@/lib/toolkit";
+
 export const profile = {
-  name: "Bilal Ahmed", initials: "BA", location: "Karachi, Pakistan",
-  title: "Web & Mobile Developer", email: "bilalahmeddev409@gmail.com", phone: "+923199244031",
-  linkedin: "https://www.linkedin.com/in/bilalahmed78", github: "https://github.com/bilalahmed804",
+  name: "Bilal Ahmed",
+  initials: "BA",
+  title: "Full-stack developer for web and mobile",
+  location: "Karachi, Pakistan",
+  email: "bilalahmeddev409@gmail.com",
+  phone: "+923199244031",
+  phoneLabel: "+92 319 9244031",
+  linkedin: "https://www.linkedin.com/in/bilalahmed78",
+  github: "https://github.com/bilalahmed804",
+  intro:
+    "I build the app people touch, the server behind it and the database underneath, with React, Next.js, React Native, Node.js and MongoDB. 3+ years of hands-on work, now on production Android and iOS apps at Cybertron Labs in Karachi.",
 };
 
-export const projects = [
-  { id: "ride-sharing", name: "Ride-Sharing App", kind: "Full-stack development · Demo project", color: "pink", number: "01", description: "A ride-sharing demo connecting users and drivers through ride requests, suggestions, and live location tracking.", detail: "Built the mobile application and an admin panel for managing users, rides, and earnings. Integrated the Google Maps API for location features and Socket.IO for real-time communication between users and drivers.", tools: ["React Native", "Node.js", "Express.js", "MongoDB", "Socket.IO", "Google Maps API", "CSS"], url: "", problem: "Coordinate ride requests and keep users and drivers connected in real time.", role: "Built the application and management dashboard, and integrated real-time location tracking.", result: "A working demo with ride suggestions, live tracking, and an admin panel for managing users, rides, and earnings.", note: "connecting the dots", headline: "Your next ride.\nTracked in real time." },
-  { id: "casa", name: "Casa Das Campas", kind: "E-commerce · Web development", color: "green", number: "02", description: "A responsive e-commerce storefront built with Next.js, with dynamic content managed through Sanity CMS.", detail: "Developed the storefront with server-side rendering and an SEO-friendly page structure. Integrated Sanity CMS for dynamic content management and used Tailwind CSS for responsive interfaces.", tools: ["Next.js", "Tailwind CSS", "Sanity CMS"], url: "https://casadascampas.pt/", problem: "Create a responsive storefront with easy content management and an SEO-friendly structure.", role: "Developed the Next.js frontend with server-side rendering and Sanity CMS integration.", result: "A live e-commerce website with responsive layouts and dynamic content management.", note: "built for browsing", headline: "A storefront for\nevery screen." },
-  { id: "smit", name: "SMIT Student Portal", kind: "Learning management · Frontend", color: "blue", number: "03", description: "Frontend interfaces for the Saylani Mass IT Training learning management system, serving students, teachers, and administrators.", detail: "Contributed to frontend development and REST API integration for the official SMIT LMS. Built interfaces for students, teachers, and administrators within a MERN stack application.", tools: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"], url: "https://lms.saylanimit.com/", problem: "Support different learning workflows for students, teachers, and administrators.", role: "Contributed to frontend interfaces and API integration as part of the LMS team.", result: "Role-specific interfaces connected to the platform’s backend services.", note: "room to keep learning", headline: "Learning,\nconnected." },
-  { id: "evolve", name: "Evolve Vocational App", kind: "Mobile application · Android & iOS", color: "pink", number: "04", description: "Supported the development and deployment of a mobile application for both Android and iOS.", detail: "Contributed to mobile application development and deployment across Android and iOS. Helped bring the cross-platform application from development to release.", tools: ["Android", "iOS", "Mobile deployment"], url: "", problem: "Support a mobile application across both Android and iOS.", role: "Contributed to application development and deployment activities.", result: "Supported the delivery of the mobile application on both platforms.", note: "from build to release", headline: "Two platforms.\nOne experience." },
+export const mailto = `mailto:${profile.email}?subject=Hello%20Bilal`;
+
+export type ProjectId = "ride-sharing" | "casa" | "smit";
+
+export interface Project {
+  id: ProjectId;
+  name: string;
+  kind: string;
+  summary: string;
+  /** What was built in each layer, in display order. */
+  layers: { name: string; work: string }[];
+  tools: ToolId[];
+  /** Skills without a logo, for the filter on the stack board. */
+  skills?: string[];
+  link?: { href: string; label: string };
+}
+
+export const projects: Project[] = [
+  {
+    id: "ride-sharing",
+    name: "Ride-Sharing App",
+    kind: "Full-stack demo project",
+    summary:
+      "Riders and drivers, connected in real time through ride requests, suggestions and live location tracking.",
+    layers: [
+      { name: "Interface", work: "React Native app and an admin panel, with Google Maps" },
+      { name: "Server", work: "Node.js and Express.js, with Socket.IO for live updates" },
+      { name: "Database", work: "MongoDB for users, rides and earnings" },
+    ],
+    tools: ["react-native", "nodejs", "express", "mongodb", "socketio", "google-maps", "css"],
+    skills: ["Live location tracking"],
+  },
+  {
+    id: "casa",
+    name: "Casa Das Campas",
+    kind: "E-commerce website, live",
+    summary:
+      "A responsive storefront for a Portuguese maker of tombstones and funerary monuments, with an SEO-friendly structure.",
+    layers: [
+      { name: "Interface", work: "Next.js storefront with server-side rendering and Tailwind CSS" },
+      { name: "Content", work: "Dynamic content managed through Sanity CMS" },
+    ],
+    tools: ["nextjs", "tailwind", "sanity"],
+    link: { href: "https://casadascampas.pt/", label: "Visit casadascampas.pt" },
+  },
+  {
+    id: "smit",
+    name: "SMIT Student Portal",
+    kind: "Learning management system, team project",
+    summary: "The official LMS of Saylani Mass IT Training, serving students, teachers and administrators.",
+    layers: [
+      { name: "Interface", work: "Contributed screens for all three roles in React.js and Tailwind CSS" },
+      { name: "Server", work: "Connected them to the platform’s REST APIs" },
+    ],
+    tools: ["react", "tailwind", "nodejs", "express", "mongodb"],
+    skills: ["REST APIs"],
+    link: { href: "https://lms.saylaniit.com/", label: "Visit the portal" },
+  },
 ];

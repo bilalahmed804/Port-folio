@@ -1,0 +1,26 @@
+.admin { overflow: hidden; border-radius: 18px; background: #fffaf3; color: var(--ink); font-size: 15px; box-shadow: 0 40px 70px rgb(110 30 4 / .42); }
+.admin h4 { padding: 14px 20px; background: var(--ink); color: #fff; font-size: 17px; letter-spacing: 0; }
+.totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 16px 20px 6px; }
+.totals div { display: flex; flex-direction: column-reverse; padding: 10px 14px; border-radius: 12px; background: #ffe6cf; line-height: 1.25; }
+.totals dd { font: 700 clamp(18px, 1.7vw, 24px) / 1.15 var(--font-display); white-space: nowrap; }
+.admin table { width: 100%; border-collapse: collapse; }
+.admin :is(td, th) { padding: 9px 8px; text-align: left; white-space: nowrap; }
+.admin td { border-top: 1px solid #ecdccb; font-variant-numeric: tabular-nums; }
+.admin th { color: #5b6b78; font-weight: 600; }
+.admin :is(td, th):first-child { padding-left: 20px; }
+.status { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--hot); }
+.status[data-status="completed"]::before { background: #3f9d62; }
+.status[data-status="cancelled"]::before { background: #9aa7b1; }
+
+.app { display: flex; flex-direction: column; background: #dfeef6; color: var(--ink); }
+.app > svg { flex: 1; width: 100%; min-height: 0; }
+.sheet { position: relative; margin-top: -20px; padding: 15px 15px 44px; border-radius: 22px 22px 0 0; background: #fff; font-size: 14px; line-height: 1.35; }
+.sheet strong { display: block; font: 700 17px / 1.2 var(--font-display); }
+.progress { height: 7px; margin-top: 11px; overflow: hidden; border-radius: 9px; background: #e4ebf0; }
+.progress i { display: block; height: 100%; border-radius: 9px; background: var(--hot); }
+
+@media (max-width: 560px) {
+  .sheet { padding: 12px 12px 18px; }
+  .sheet strong { font-size: 15px; white-space: nowrap; }
+}

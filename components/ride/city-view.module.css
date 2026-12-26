@@ -1,0 +1,21 @@
+.view { position: absolute; inset: 0; }
+.poster { object-fit: contain; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; cursor: pointer; transition: opacity .5s; }
+.view[data-ready="true"] .canvas { opacity: 1; }
+.view[data-ready="true"] .poster { visibility: hidden; }
+
+.flag { position: absolute; left: 0; top: 0; padding: 4px 11px; border-radius: 99px; background: var(--white); color: var(--ink); font: 600 14px / 1.4 var(--font-display); white-space: nowrap; pointer-events: none; opacity: 0; }
+.dropoff { background: var(--hot); color: var(--on-coral); }
+.view[data-ready="true"] .flag { opacity: 1; }
+
+.controls { position: absolute; left: 50%; bottom: 4px; z-index: 2; display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 24px); padding: 7px 7px 7px 20px; border-radius: 99px; background: rgb(11 28 43 / .92); box-shadow: 0 14px 34px rgb(60 22 6 / .35), inset 0 0 0 1px rgb(255 255 255 / .14); transform: translateX(-50%); }
+.controls p { width: 200px; font-weight: 600; font-size: 16px; line-height: 1.2; }
+.controls :global(.button) { min-height: 44px; white-space: nowrap; }
+.toggle { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / .14); }
+.toggle:hover { background: rgb(255 255 255 / .26); }
+.toggle svg { width: 16px; height: 16px; }
+
+@media (max-width: 560px) {
+  .controls { padding-left: 16px; }
+  .controls p { flex: 1; width: auto; font-size: 15px; }
+}
